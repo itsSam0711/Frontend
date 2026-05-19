@@ -38,6 +38,7 @@ function Hero() {
             animation: `fadeIn 2s ease-in-out infinite`,
         }} >{texts[index]}</h1>
         <p>Advanced AI to detect manipulated media in seconds</p>
+        <a href="#" className="btn btn-light">Try Now!</a>
       </div>
 
     </section>

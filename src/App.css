@@ -12,3 +12,42 @@
         opacity: 1;
     }
 }
+.target {
+    transition: all 0.3s ease;
+}
+.target:hover {
+    transition: all 1s ease;
+    transform: scale(1.05);
+    cursor: pointer;
+    box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.5), 0 0 20px rgba(255, 255, 255, 0.5);
+}
+.noneDisplay {
+  display: block; /* default for larger screens */
+}
+
+/* Hide on small screens (max-width: 768px) */
+@media (max-width: 768px) {
+  .noneDisplay {
+    display: none;
+  }
+}
+.scroll-reveal {
+  animation: fadeIn 2s linear forwards;
+  animation-timeline: view(); /* Experimental: triggers based on scroll position */
+  animation-range: entry 10% cover 30%;
+}
+
+@keyframes scaler {
+    0% {
+        transform: scale(0.5);
+        opacity: 1;
+    }
+    90% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(25.5);
+        opacity: 0;
+    }
+}

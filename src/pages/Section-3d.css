@@ -1,0 +1,50 @@
+.banner {
+    width: 100%;
+    height: 100vh;
+    text-align: center;
+    overflow: hidden;
+    position: relative;
+}
+.banner .slider {
+    position: absolute;
+    height: 250px;
+    width: 200px;
+    top: 10%;
+    left: calc(50% - 100px);
+    transform-style: preserve-3d;
+    transform: perspective(1000px);
+    animation: autoRun 20s linear infinite;
+}
+@keyframes autoRun {
+    from {
+        transform: perspective(1000px) rotateX(-12deg) rotateY(0deg);
+    }    to {
+        transform: perspective(1000px) rotateX(-12deg) rotateY(360deg);
+    }
+}
+.banner .slider .item {
+    position: absolute;
+    inset: 0 0 0 0;
+    /* Corrected: Removed the extra '* 1deg' */
+    transform: 
+        rotateY(calc( (var(--position) - 1) * (360deg / var(--quantity)) ))
+        translateZ(450px);
+}
+.banner .slider .item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+/* .banner .content {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(1400px, 100vw);
+    height: max-content;
+    padding-bottom: 100px;
+    display: flex;
+    flex-wrap: wrap;
+justify-content: space-between;
+align-items: center;
+} */

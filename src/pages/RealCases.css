@@ -1,0 +1,154 @@
+/* RealCases.css */
+
+/* Basic reset/variables for this section */
+:root {
+  --text-dark: #001a41; /* Dark blue from titles */
+  --text-light: #52637a; /* Lighter grey for descriptions */
+  --bg-light: #f6f9fc; /* Very light blue background */
+  --accent-blue: #3d6aff; /* Main blue button color */
+}
+
+.real-cases-section {
+  font-family: sans-serif; /* Replace with your project font */
+  padding: 80px 20px;
+  background-color: var(--bg-light);
+}
+
+.section-title {
+  text-align: center;
+  color: var(--text-dark);
+  font-size: 3rem;
+  font-weight: bold;
+  margin-bottom: 60px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.cases-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 3fr; /* Sidebar is 1 part, content is 3 parts */
+  gap: 40px;
+  align-items: start;
+}
+
+/* --- Sidebar Styling --- */
+.tabs-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.tab-button {
+  background: white;
+  border: 1px solid #e0e6ed;
+  border-radius: 8px;
+  padding: 16px 20px;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: flex-start; /* For wrapping long text */
+  color: #333;
+}
+
+.tab-button:hover:not(.active) {
+  background-color: #f1f4f8;
+  border-color: #ccd5e0;
+}
+
+/* Style for the active/selected tab */
+.tab-button.active {
+  background-color: var(--accent-blue);
+  color: white;
+  border-color: var(--accent-blue);
+  box-shadow: 0 4px 15px rgba(61, 106, 255, 0.3);
+}
+
+.tab-icon {
+  margin-right: 15px;
+  opacity: 0.6;
+}
+
+.tab-button.active .tab-icon {
+  opacity: 1;
+}
+
+/* --- Content Area Styling --- */
+.content-area {
+  background: white;
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* Image and text split evenly */
+  gap: 30px;
+  align-items: center;
+}
+
+.image-wrapper {
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.case-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+.text-wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%; /* Important for the button placement */
+}
+
+.case-title {
+  color: var(--text-dark);
+  font-size: 2.2rem;
+  font-weight: bold;
+  margin-bottom: 20px;
+  margin-top: 0;
+}
+
+.case-description {
+  color: var(--text-light);
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin-bottom: 30px;
+  margin-top: 0;
+}
+
+.action-button {
+  background-color: var(--accent-blue);
+  color: white;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  align-self: flex-start; /* Button doesn't stretch to full text width */
+  margin-top: auto; /* Pushes the button to the bottom */
+}
+
+.action-button:hover {
+  background-color: #2a58e8;
+}
+
+/* Basic responsiveness */
+@media (max-width: 900px) {
+  .cases-container {
+    grid-template-columns: 1fr; /* Stack sidebar on top */
+  }
+  
+  .content-area {
+    grid-template-columns: 1fr; /* Stack image and text */
+  }
+}
